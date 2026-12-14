@@ -120,6 +120,7 @@ export default {
             deletingRow: false,
             deletingColumn: false,
             fullScreenMode: false,
+            escBinding: null,
         };
     },
 
