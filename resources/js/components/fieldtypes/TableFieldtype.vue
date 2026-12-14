@@ -2,6 +2,7 @@
     <portal name="table-fullscreen" :disabled="!fullScreenMode" target-class="table-fieldtype">
         <div
             class="table-fieldtype-container"
+            @keydown="fullscreenShortcut"
             :class="{ 'table-fullscreen bg-white dark:bg-gray-800': fullScreenMode }"
         >
             <publish-field-fullscreen-header
@@ -96,6 +97,7 @@
 
 <script>
 import Fieldtype from './Fieldtype.vue';
+import { fullscreenActionTitle, toggleFullscreenOnShortcut } from '@/util/fullscreenShortcut.js';
 import { SortableList, SortableHelpers } from '../sortable/Sortable';
 import { useContentDirection } from '@/composables/content-direction';
 
@@ -202,7 +204,7 @@ export default {
         internalFieldActions() {
             return [
                 {
-                    title: __('Toggle Fullscreen Mode'),
+                    title: fullscreenActionTitle(),
                     icon: ({ vm }) => (vm.fullScreenMode ? 'fullscreen-close' : 'fullscreen-open'),
                     quick: true,
                     visible: this.config.fullscreen,
@@ -257,6 +259,10 @@ export default {
         deleteCancelled() {
             this.deletingRow = false;
             this.deletingColumn = false;
+        },
+
+        fullscreenShortcut(e) {
+            toggleFullscreenOnShortcut(e, this.config.fullscreen, this.toggleFullscreen);
         },
 
         toggleFullscreen() {
